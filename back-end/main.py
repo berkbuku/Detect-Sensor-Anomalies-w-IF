@@ -1,3 +1,15 @@
+import sys
+
+# PyInstaller ile --windowed (konsolsuz) paketlendiğinde sys.stdout/stderr None
+# olur; numpy/sklearn gibi kütüphaneler import edilirken bir şey yazmaya
+# çalışırsa bu None'a yazma hatasıyla sessizce çöker. Bu yüzden yönlendirmeyi
+# diğer tüm import'lardan ÖNCE yapıyoruz. Geliştirme sırasında (python main.py
+# ile çalıştırılırken) terminalde görünmeye devam eder.
+if getattr(sys, "frozen", False):
+    log_dosyasi = open("backend.log", "a", encoding="utf-8", buffering=1)
+    sys.stdout = log_dosyasi
+    sys.stderr = log_dosyasi
+
 import asyncio
 import websockets
 import json

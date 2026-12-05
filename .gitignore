@@ -11,6 +11,7 @@ front-end/dist/
 build_backend/
 build_frontend/
 dist_app/
+dist_setup/
 firmware/.pio/
 
 # Günlük ve sistem dosyaları
