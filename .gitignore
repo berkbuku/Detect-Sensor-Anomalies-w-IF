@@ -1,0 +1,22 @@
+# Ortam değişkenleri ve yerel ayarlar
+front-end/.env
+*.local
+!front-end/.env.demo
+
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+.venv/
+__pycache__/
+front-end/dist/
+build_backend/
+build_frontend/
+dist_app/
+firmware/.pio/
+
+# Günlük ve sistem dosyaları
+*.log
+.DS_Store
+Thumbs.db
+
+# Ayrı/başka bir proje — kendi git deposu var, bu repoya dahil edilmeyecek
+ESP32-2209A-PROJE-ClassicNode/

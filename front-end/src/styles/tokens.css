@@ -1,0 +1,51 @@
+/* Düğüm Paneli — tokens.json'dan üretildi */
+:root, [data-theme="dark"] {
+  --bg-000: #0a0e13;
+  --bg-100: #10151c;
+  --bg-200: #171e27;
+  --line: #222c38;
+  --line-strong: #3a4859;
+  --ink: #e6edf3;
+  --ink-muted: #8d9aab;
+  --accent: #46c2d4;
+  --ok: #3fb950;
+  --ok-bg: #0f2416;
+  --alert: #ff6b61;
+  --alert-bg: #2a1316;
+  --alert-ink: #ffb3ad;
+  --warn: #e3a72f;
+  --warn-bg: #2a2010;
+}
+[data-theme="light"] {
+  --bg-000: #eceff3;
+  --bg-100: #ffffff;
+  --bg-200: #f4f6f8;
+  --line: #d6dce3;
+  --line-strong: #9aa7b5;
+  --ink: #0f1720;
+  --ink-muted: #4d5968;
+  --accent: #0b7383;
+  --ok: #176f32;
+  --ok-bg: #e7f4ea;
+  --alert: #c42b2b;
+  --alert-bg: #fdeceb;
+  --alert-ink: #8f1d1d;
+  --warn: #8a5a00;
+  --warn-bg: #fbf1dc;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-pill: 999px;
+  --appbar-h: 48px;
+  --row-h: 32px;
+  --window-min-w: 1200px;
+  --window-min-h: 760px;
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", Consolas, ui-monospace, monospace;
+}
