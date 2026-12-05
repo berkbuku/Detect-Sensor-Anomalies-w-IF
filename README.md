@@ -1,8 +1,6 @@
-# Sensör Verilerinde Anomali Tespiti — Grup 9
-
 Siber Güvenliğe Giriş dersi projesi. ESP32 tabanlı bir sensör düğümünden gelen sıcaklık, gaz ve ivme verilerini gerçek zamanlı izleyen; kural tabanlı, istatistiksel ve makine öğrenmesi katmanlarıyla anomalileri (ani sıçrama, fiziksel sınır ihlali, zamanlama bozukluğu, sensör takılması, yavaş kayma, hiç görülmemiş kombinasyon) otomatik tespit eden masaüstü uygulaması.
 
-**Ekip:** Berk Bükü, Mehmet Duyar — Grup 9, Birinci Öğretim
+
 
 ## Mimari
 
