@@ -32,18 +32,28 @@ THRESHOLD={
 }
 MIN_TIME=1.5
 MAKS_DEGISIM={
-    "temp_c":5,
-    "gas_ppm":800,
+    "temp_c":2,
+    "gas_ppm":200,
+    "accel_rms":0.03,
+    "accel_peak":0.1,
 }
 PENCERE_BOYUTU=60
 KISA_PENCERE=15
 TAKILMA_PENCERE=10
 KAYMA_ESIGI={
-    "temp_c":3,
-    "gas_ppm":500,
+    "temp_c":1.5,
+    "gas_ppm":150,
 }
-Z_THRESHOLD=3
+Z_THRESHOLD=3.5
+# Sensor gurultusunden kucuk oynamalar anomali sayilmasin diye en kucuk sapma degerleri
+EN_KUCUK_SAPMA={
+    "temp_c":0.3,
+    "gas_ppm":50,
+    "accel_rms":0.01,
+    "accel_peak":0.03,
+}
 IF_YENIDEN_EGITIM_SIKLIGI=30
+IF_PAY=0.05   # egitimdeki en aykiri noktadan bu kadar daha aykiriysa alarm
 
 connected_clients=set()
 
@@ -77,8 +87,9 @@ def kayma_kontrolu(gecmis):
         return None
     for alan,esik in KAYMA_ESIGI.items():
         tum_degerler=[p[alan]for p in gecmis]
-        uzun_ort=np.mean(tum_degerler)
-        kisa_ort=np.mean(tum_degerler[-KISA_PENCERE:])
+        # ortanca: birkac paketlik sicramalar sonucu surukleyip uzun sure alarm verdirmez
+        uzun_ort=np.median(tum_degerler)
+        kisa_ort=np.median(tum_degerler[-KISA_PENCERE:])
         fark=abs(kisa_ort-uzun_ort)
         if fark>esik:
             return f"{alan} yavaşça kayıyor: kısa pencere ort {kisa_ort:.1f}, uzun pencere ort {uzun_ort:.1f}"
@@ -89,13 +100,13 @@ def z_score_check(paket,gecmis):
         return None
     for alan in ALANLAR:
         degerler=np.array([p[alan] for p in gecmis])
-        ortalama=degerler.mean()
-        sapma=degerler.std()
-        if sapma<1e-6:
-            continue
-        z=abs(paket[alan]-ortalama)/sapma
+        # dayanikli z-skoru: ortanca ve MAD (Iglewicz ve Hoaglin)
+        ortanca=np.median(degerler)
+        mad=np.median(np.abs(degerler-ortanca))
+        sapma=max(1.4826*mad, EN_KUCUK_SAPMA[alan])
+        z=abs(paket[alan]-ortanca)/sapma
         if z>Z_THRESHOLD:
-            return f"{alan} z-skoru {z:.1f} (eşik {Z_THRESHOLD}), pencere ortalamasından çok uzak"
+            return f"{alan} z-skoru {z:.1f} (eşik {Z_THRESHOLD}), pencere ortancasından çok uzak"
     return None
 
 
@@ -106,6 +117,7 @@ def train_model(gecmis):
     X=np.array([ozellik_vektoru(p) for p in gecmis])
     model=IsolationForest(contamination=0.05,random_state=42)
     model.fit(X)
+    model.alarm_esigi=model.score_samples(X).min()-IF_PAY
     return model
 
 async def manage_client(websocket):
@@ -170,8 +182,7 @@ async def listen_esp32():
                 if_model=train_model(gecmis)
 
             if sebep is None and if_model is not None:
-                tahmin = if_model.predict([vektor])[0]
-                if tahmin==-1:
+                if if_model.score_samples([vektor])[0]<if_model.alarm_esigi:
                     sebep="Isolation Forest: ölçümler tek tek normal ama kombinasyon hiç görülmemiş"
 
             gecmis.append(paket)
